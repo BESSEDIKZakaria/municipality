@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>البرنامج الإلكتروني لتسيير أملاك البلدية </title>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-logo">
+                <div class="logo-emblem">
+                    <div class="emblem-ring outer"></div>
+                    <div class="emblem-ring inner"></div>
+                    <span class="emblem-text">ب</span>
+                </div>
+                <div class="header-titles">
+                    <h1 class="site-title">البرنامج الإلكتروني</h1>
+                    <p class="site-subtitle">تسيير أملاك البلدية </p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="#non-productive" class="nav-link" data-target="non-productive">غير منتجة للمداخيل</a>
+                <a href="#productive" class="nav-link" data-target="productive">منتجة للمداخيل</a>
+                <a href="#in-progress" class="nav-link" data-target="in-progress">في طور الإنجاز</a>
+            </nav>
+            <div class="auth-bar" id="auth-bar">
+                <span id="auth-user-label"></span>
+                <button type="button" class="btn-logout" id="auth-logout-btn">خروج</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-grid-overlay"></div>
+            <div class="hero-content">
+                <p class="hero-label">الجمهورية الجزائرية الديمقراطية الشعبية</p>
+                <h2 class="hero-title">سجل الأملاك العقارية</h2>
+                <p class="hero-desc">منظومة متكاملة لإدارة وتتبع الأملاك العقارية للبلدية وفق المنهجية الرسمية المعتمدة</p>
+
+                <!-- Global Inventory Number Search -->
+                <div class="hero-search-bar" id="hero-inv-search-bar">
+                    <span class="hero-search-icon">🔍</span>
+                    <input type="text" id="hero-inv-input" class="hero-search-input" placeholder="ابحث برقم الجرد في جميع السجلات..." autocomplete="off" />
+                    <button class="hero-search-btn" id="hero-inv-btn">بحث</button>
+                    <button class="hero-search-reset" id="hero-inv-reset" title="إلغاء البحث">✕</button>
+                </div>
+                <p class="hero-search-hint" id="hero-search-hint"></p>
+
+                <div class="hero-stats">
+                    <div class="stat-card" id="stat-non-productive">
+                        <span class="stat-num" data-count="0">0</span>
+                        <span class="stat-label">أملاك غير منتجة</span>
+                    </div>
+                    <div class="stat-card" id="stat-productive">
+                        <span class="stat-num" data-count="0">0</span>
+                        <span class="stat-label">أملاك منتجة</span>
+                    </div>
+                    <div class="stat-card" id="stat-in-progress">
+                        <span class="stat-num" data-count="0">0</span>
+                        <span class="stat-label">في طور الإنجاز</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Non-Productive Assets Section -->
+        <section class="section" id="non-productive">
+            <div class="section-header">
+                <div class="section-tag">01</div>
+                <div>
+                    <h2 class="section-title">الأملاك العقارية غير منتجة للمداخيل</h2>
+                    <p class="section-desc">تشمل المنشآت والمباني العامة التي لا تدرّ دخلاً مباشراً على البلدية</p>
+                </div>
+                <button class="btn-add" data-modal="modal-non-productive">+ إضافة ملك</button>
+            </div>
+
+            <div class="table-toolbar">
+                <input type="text" class="search-input" data-table="non-productive" placeholder="بحث في السجل..." />
+                <button class="btn-print" data-table="non-productive">طباعة ملحق 29</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table" id="table-non-productive">
+                    <thead>
+                        <tr>
+                            <th>الرقم التسلسلي</th>
+                            <th>رقم الجرد</th>
+                            <th>طبيعة الملك</th>
+                            <th>العنوان</th>
+                            <th>الحدود</th>
+                            <th>الإحداثيات</th>
+                            <th>المساحة (م²)</th>
+                            <th>المكونات</th>
+                            <th>سنة الإنجاز</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-non-productive">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Productive Assets Section -->
+        <section class="section" id="productive">
+            <div class="section-header">
+                <div class="section-tag">02</div>
+                <div>
+                    <h2 class="section-title">الأملاك العقارية المنتجة للمداخيل</h2>
+                    <p class="section-desc">مساكن ومحلات تجارية وعقارات مدرّة لإيرادات مالية للبلدية</p>
+                </div>
+                <button class="btn-add" data-modal="modal-productive">+ إضافة ملك</button>
+            </div>
+
+            <div class="table-toolbar">
+                <input type="text" class="search-input" data-table="productive" placeholder="بحث في السجل..." />
+                <button class="btn-print" data-table="productive">طباعة ملحق 29</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table" id="table-productive">
+                    <thead>
+                        <tr>
+                            <th>الرقم التسلسلي</th>
+                            <th>رقم الجرد</th>
+                            <th>طبيعة العقار</th>
+                            <th>رقم السكن/المحل</th>
+                            <th>العنوان</th>
+                            <th>تاريخ البناء</th>
+                            <th>الاستغلال</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-productive">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- In-Progress Section -->
+        <section class="section" id="in-progress">
+            <div class="section-header">
+                <div class="section-tag">03</div>
+                <div>
+                    <h2 class="section-title">العقارات في طور الإنجاز</h2>
+                    <p class="section-desc">مشاريع قيد البناء والتجهيز مع متابعة الصفقات والحوالات المالية</p>
+                </div>
+                <button class="btn-add" data-modal="modal-in-progress">+ إضافة مشروع</button>
+            </div>
+
+            <div class="table-toolbar">
+                <input type="text" class="search-input" data-table="in-progress" placeholder="بحث في السجل..." />
+                <button class="btn-print" data-table="in-progress">طباعة ملحق 29</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table" id="table-in-progress">
+                    <thead>
+                        <tr>
+                            <th>الرقم التسلسلي</th>
+                            <th>رقم الجرد</th>
+                            <th>طبيعة الملك</th>
+                            <th>العنوان</th>
+                            <th>وضعية الملك</th>
+                            <th>سند الملك</th>
+                            <th>مبلغ الصفقات (دج)</th>
+                            <th>الحوالات السابقة (دج)</th>
+                            <th>الحوالات الجارية (دج)</th>
+                            <th>المجموع (دج)</th>
+                            <th>تاريخ انتهاء الصفقة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-in-progress">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL: Non-Productive -->
+    <div class="modal-overlay" id="modal-non-productive">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>إضافة ملك عقاري غير منتج للمداخيل</h3>
+                <button class="modal-close" data-modal="modal-non-productive">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-non-productive" class="form-grid">
+                    <div class="form-group">
+                        <label>رقم الجرد</label>
+                        <input type="text" name="inventoryNum" required maxlength="50" placeholder="مثال: J-2024-001" />
+                    </div>
+                    <div class="form-group">
+                        <label>طبيعة الملك</label>
+                        <select name="designationId" id="np-designation" required>
+              <option value="">-- اختر --</option>
+            </select>
+                    </div>
+                    <div class="form-group">
+                        <label>المقاطعة (اختياري)</label>
+                        <select name="districtId" id="np-district">
+              <option value="">-- اختر --</option>
+            </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الحي (اختياري)</label>
+                        <select name="neighborhoodId" id="np-neighborhood">
+              <option value="">-- اختر المقاطعة --</option>
+            </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الشارع (اختياري)</label>
+                        <select name="streetId" id="np-street">
+              <option value="">-- اختر الحي --</option>
+            </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>العنوان التفصيلي (نص حر)</label>
+                        <input type="text" name="address" required placeholder="الحي، الشارع، المقاطعة" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>ملاحظة الموقع (اختياري)</label>
+                        <input type="text" name="locationNote" maxlength="255" placeholder="تفاصيل إضافية عن الموقع" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>حدود العقار</label>
+                        <input type="text" name="boundaries" placeholder="شمالاً... جنوباً... شرقاً... غرباً..." />
+                    </div>
+                    <div class="form-group">
+                        <label>إحداثيات الموقع</label>
+                        <input type="text" name="coordinates" placeholder="خط الطول / خط العرض" />
+                    </div>
+                    <div class="form-group">
+                        <label>المساحة (م²)</label>
+                        <input type="number" name="area" required placeholder="0" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>مكونات العقار</label>
+                        <textarea name="components" rows="3" placeholder="وصف مكونات المبنى أو الملك..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>سنة الإنجاز</label>
+                        <input type="number" name="year" min="1962" max="2100" placeholder="مثال: 2010" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>مرفقات (صور / وثائق)</label>
+                        <input type="file" id="np-attach-file" multiple accept="image/*,.pdf,.doc,.docx" />
+                        <div class="attach-list" id="np-attach-list"></div>
+                    </div>
+                    <div class="form-group full-width form-actions">
+                        <button type="submit" class="btn-submit">حفظ السجل</button>
+                        <button type="button" class="btn-cancel" data-modal="modal-non-productive">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Productive -->
+    <div class="modal-overlay" id="modal-productive">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>إضافة ملك عقاري منتج للمداخيل</h3>
+                <button class="modal-close" data-modal="modal-productive">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-productive" class="form-grid">
+                    <div class="form-group">
+                        <label>رقم الجرد</label>
+                        <input type="text" name="inventoryNum" required maxlength="50" placeholder="مثال: J-2024-050" />
+                    </div>
+                    <div class="form-group">
+                        <label>طبيعة العقار</label>
+                        <select name="designationId" id="prod-designation" required>
+              <option value="">-- اختر --</option>
+            </select>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم السكن / المحل</label>
+                        <input type="text" name="unitNumber" placeholder="مثال: 05" />
+                    </div>
+                    <div class="form-group">
+                        <label>المقاطعة (اختياري)</label>
+                        <select name="districtId" id="prod-district">
+              <option value="">-- اختر --</option>
+            </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الحي (اختياري)</label>
+                        <select name="neighborhoodId" id="prod-neighborhood">
+              <option value="">-- اختر المقاطعة --</option>
+            </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الشارع (اختياري)</label>
+                        <select name="streetId" id="prod-street">
+              <option value="">-- اختر الحي --</option>
+            </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>العنوان التفصيلي (نص حر)</label>
+                        <input type="text" name="address" required placeholder="الحي، الشارع، المقاطعة" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>ملاحظة الموقع (اختياري)</label>
+                        <input type="text" name="locationNote" maxlength="255" placeholder="تفاصيل إضافية عن الموقع" />
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ البناء</label>
+                        <input type="date" name="buildDate" />
+                    </div>
+                    <div class="form-group">
+                        <label>الاستغلال</label>
+                        <select name="usageId" id="prod-usage" required>
+              <option value="">-- اختر --</option>
+            </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>مرفقات (صور / وثائق)</label>
+                        <input type="file" id="prod-attach-file" multiple accept="image/*,.pdf,.doc,.docx" />
+                        <div class="attach-list" id="prod-attach-list"></div>
+                    </div>
+                    <div class="form-group full-width form-actions">
+                        <button type="submit" class="btn-submit">حفظ السجل</button>
+                        <button type="button" class="btn-cancel" data-modal="modal-productive">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: In-Progress -->
+    <div class="modal-overlay" id="modal-in-progress">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>إضافة عقار في طور الإنجاز</h3>
+                <button class="modal-close" data-modal="modal-in-progress">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-in-progress" class="form-grid">
+                    <div class="form-group">
+                        <label>رقم الجرد (اختياري)</label>
+                        <input type="text" name="inventoryNum" maxlength="50" placeholder="للبحث الموحد" />
+                    </div>
+                    <div class="form-group">
+                        <label>طبيعة الملك</label>
+                        <select name="designationId" id="ip-designation" required>
+              <option value="">-- اختر --</option>
+            </select>
+                    </div>
+                    <div class="form-group">
+                        <label>المقاطعة (اختياري)</label>
+                        <select name="districtId" id="ip-district">
+              <option value="">-- اختر --</option>
+            </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الحي (اختياري)</label>
+                        <select name="neighborhoodId" id="ip-neighborhood">
+              <option value="">-- اختر المقاطعة --</option>
+            </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الشارع (اختياري)</label>
+                        <select name="streetId" id="ip-street">
+              <option value="">-- اختر الحي --</option>
+            </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>العنوان التفصيلي (نص حر) — اختياري</label>
+                        <input type="text" name="address" placeholder="الحي، الشارع، المقاطعة" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>ملاحظة الموقع (اختياري)</label>
+                        <input type="text" name="locationNote" maxlength="255" placeholder="تفاصيل إضافية عن الموقع" />
+                    </div>
+                    <div class="form-group">
+                        <label>وضعية الملك</label>
+                        <input type="text" name="status" placeholder="الوضعية الحالية" />
+                    </div>
+                    <div class="form-group">
+                        <label>طبيعة سند الملك</label>
+                        <input type="text" name="deedType" placeholder="نوع السند" />
+                    </div>
+                    <div class="form-group">
+                        <label>رقم سند الملك (اختياري)</label>
+                        <input type="text" name="deedNumber" maxlength="80" placeholder="رقم العقود، السجلات…" />
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ سند الملك</label>
+                        <input type="date" name="deedDate" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>ملاحظات سند الملك (اختياري)</label>
+                        <textarea name="deedNotes" rows="2" placeholder="معلومات تكميلية عن سند الملك…"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>مبلغ الصفقات (دج)</label>
+                        <input type="number" name="contractAmount" placeholder="0" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>حوالات المشروع (سنة مالية / مبلغ / تاريخ / ملاحظة)</label>
+                        <table class="ip-payments-mini" id="ip-payments-table">
+                            <thead>
+                                <tr>
+                                    <th>السنة</th>
+                                    <th>المبلغ (دج)</th>
+                                    <th>تاريخ الدفع</th>
+                                    <th>ملاحظة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ip-payments-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ انتهاء الصفقة</label>
+                        <input type="date" name="endDate" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>مرفقات (صور / وثائق)</label>
+                        <input type="file" id="ip-attach-file" multiple accept="image/*,.pdf,.doc,.docx" />
+                        <div class="attach-list" id="ip-attach-list"></div>
+                    </div>
+                    <div class="form-group full-width form-actions">
+                        <button type="submit" class="btn-submit">حفظ السجل</button>
+                        <button type="button" class="btn-cancel" data-modal="modal-in-progress">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div class="modal-overlay" id="modal-delete">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>تأكيد الحذف</h3>
+                <button class="modal-close" data-modal="modal-delete">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="delete-msg">هل أنت متأكد من حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.</p>
+                <div class="form-actions">
+                    <button class="btn-submit btn-danger" id="confirm-delete-btn">حذف</button>
+                    <button class="btn-cancel" data-modal="modal-delete">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <footer class="site-footer">
+        <p>البرنامج الإلكتروني لتسيير أملاك البلدية &mdash; جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script src="./app.js?v=2"></script>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+2026-04-21T13:55:55+02:00 [add_property] OK property_id=4
+2026-04-21T13:58:27+02:00 [add_property] OK property_id=5
+2026-04-21T14:02:21+02:00 [add_property] OK property_id=6
+2026-04-21T14:06:36+02:00 [add_property] OK property_id=7
+2026-04-21T14:07:51+02:00 [add_property] SQL: Duplicate entry '19' for key 'uq_property_inventory'
+2026-04-21T14:07:52+02:00 [add_property] SQL: Duplicate entry '19' for key 'uq_property_inventory'
+2026-04-21T14:07:52+02:00 [add_property] SQL: Duplicate entry '19' for key 'uq_property_inventory'
+2026-04-21T14:07:52+02:00 [add_property] SQL: Duplicate entry '19' for key 'uq_property_inventory'
+2026-04-21T14:07:52+02:00 [add_property] SQL: Duplicate entry '19' for key 'uq_property_inventory'
+2026-04-21T14:07:53+02:00 [add_property] SQL: Duplicate entry '19' for key 'uq_property_inventory'
+2026-04-21T14:07:59+02:00 [add_property] SQL: Duplicate entry '19' for key 'uq_property_inventory'
+2026-04-21T14:08:45+02:00 [add_property] OK property_id=15
+2026-04-21T14:11:07+02:00 [delete_property] OK property_id=15
+2026-04-21T14:16:12+02:00 [add_property] OK property_id=16
+2026-04-21T14:25:32+02:00 [add_property] OK property_id=17
+2026-04-21T14:26:16+02:00 [delete_property] OK property_id=17
+2026-04-21T14:27:28+02:00 [add_property] OK property_id=18
+2026-04-21T14:28:12+02:00 [delete_property] OK property_id=18
+2026-04-21T14:29:39+02:00 [add_property] OK property_id=19
+2026-04-21T14:30:04+02:00 [delete_property] OK property_id=19
+2026-04-21T14:33:51+02:00 [add_property] OK property_id=20
+2026-04-21T14:34:15+02:00 [delete_property] OK property_id=20
+2026-04-22T00:20:22+02:00 [delete_property] OK property_id=7
+2026-04-22T00:20:23+02:00 [delete_property] OK property_id=6
+2026-04-22T00:20:25+02:00 [delete_property] OK property_id=5
+2026-04-22T00:20:26+02:00 [delete_property] OK property_id=4
+2026-04-22T00:21:00+02:00 [delete_property] OK property_id=16
+2026-04-22T00:21:29+02:00 [add_property] OK property_id=21
+2026-04-22T00:21:56+02:00 [add_property] SQL: Duplicate entry '19' for key 'uq_property_inventory'
+2026-04-22T00:22:06+02:00 [add_property] OK property_id=23
+2026-04-22T00:22:41+02:00 [add_property] OK property_id=24
+2026-04-22T00:23:22+02:00 [add_property] OK property_id=25
+2026-04-22T02:17:57+02:00 [add_property] OK property_id=26
+2026-04-22T02:18:16+02:00 [add_property] SQL: Duplicate entry '19' for key 'uq_property_inventory'
+2026-04-22T02:18:52+02:00 [add_property] OK property_id=28
+2026-04-22T02:19:38+02:00 [add_property] OK property_id=29
